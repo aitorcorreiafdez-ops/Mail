@@ -1,0 +1,90 @@
+{
+  "version": "7",
+  "dialect": "sqlite",
+  "entries": [
+    {
+      "idx": 0,
+      "version": "6",
+      "when": 1796002678961,
+      "tag": "0000_demo_events",
+      "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "6",
+      "when": 1796003018251,
+      "tag": "0001_gmail_counts",
+      "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "6",
+      "when": 1796003523324,
+      "tag": "0002_gmail_direct",
+      "breakpoints": true
+    },
+    {
+      "idx": 3,
+      "version": "6",
+      "when": 1796003617021,
+      "tag": "0003_sender_rules",
+      "breakpoints": true
+    },
+    {
+      "idx": 4,
+      "version": "6",
+      "when": 1796003727387,
+      "tag": "0004_automatic_trash_history",
+      "breakpoints": true
+    },
+    {
+      "idx": 5,
+      "version": "6",
+      "when": 1796040438033,
+      "tag": "0005_work_pilot",
+      "breakpoints": true
+    },
+    {
+      "idx": 6,
+      "version": "6",
+      "when": 1796041172787,
+      "tag": "0006_work_pilot_reconciliation",
+      "breakpoints": true
+    },
+    {
+      "idx": 7,
+      "version": "6",
+      "when": 1796052067298,
+      "tag": "0007_phase_three",
+      "breakpoints": true
+    },
+    {
+      "idx": 8,
+      "version": "6",
+      "when": 1796054532725,
+      "tag": "0008_phase_four",
+      "breakpoints": true
+    },
+    {
+      "idx": 9,
+      "version": "6",
+      "when": 1796056394357,
+      "tag": "0009_push_preferences",
+      "breakpoints": true
+    },
+    {
+      "idx": 10,
+      "version": "6",
+      "when": 1796072181546,
+      "tag": "0010_mailbox_sync",
+      "breakpoints": true
+    },
+    {
+      "idx": 11,
+      "version": "6",
+      "when": 1796074623018,
+      "tag": "0011_gmail_direct",
+      "breakpoints": true
+    }
+  ]
+}

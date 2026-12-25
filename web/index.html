@@ -1,0 +1,222 @@
+<!doctype html>
+<html lang="es">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#F5F7FA"><title>Asistente personal de Gmail</title>
+<link rel="stylesheet" href="styles.css">
+<link rel="manifest" href="/manifest.webmanifest" crossorigin="use-credentials"><link rel="apple-touch-icon" href="/icon-192.png">
+<script src="app.js" defer></script><script src="/phase-three.js" defer></script><script src="/site-push.js" defer></script><script src="/gmail-direct.js" defer></script><script src="/mailbox.js" defer></script></head>
+<body>
+<aside class="sidebar">
+  <div class="brand"><img src="/app-icon.svg" alt="" width="42" height="42"><strong>Asistente Gmail</strong></div>
+  <nav aria-label="Navegación principal">
+    <button class="nav selected" data-view="overview" aria-current="page"><svg class="icon" aria-hidden="true"><use href="/icons.svg#home"></use></svg><span>Inicio</span></button><button class="nav" data-view="mailbox"><svg class="icon" aria-hidden="true"><use href="/icons.svg#inbox"></use></svg><span>Correo</span></button><button class="nav" data-view="review"><svg class="icon" aria-hidden="true"><use href="/icons.svg#review"></use></svg><span>Revisión</span></button><button class="nav" data-view="history"><svg class="icon" aria-hidden="true"><use href="/icons.svg#history"></use></svg><span>Historial</span></button><button class="nav" data-view="status"><svg class="icon" aria-hidden="true"><use href="/icons.svg#settings"></use></svg><span>Ajustes</span></button>
+  </nav>
+  <div class="side-foot"><svg class="icon" aria-hidden="true"><use href="/icons.svg#shield"></use></svg> Espacio privado</div>
+</aside>
+<main><div class="content">
+<section class="card" id="push-control-notice" hidden>
+  <h2>Aviso de prueba</h2><p>Esta notificación comprueba que el iPhone puede abrir Asistente Gmail.</p>
+</section>
+<section id="overview" class="view">
+  <header class="home-header"><div><p id="home-date" class="home-date"></p><h1>Asistente Gmail</h1></div>
+    <button class="icon-button" data-view="status" type="button" aria-label="Ajustes"><svg class="icon" aria-hidden="true"><use href="/icons.svg#settings"></use></svg></button></header>
+  <div class="home-counts" aria-label="Contadores de Gmail">
+    <article class="count-tile"><div class="tile-icon blue"><svg class="icon" aria-hidden="true"><use href="/icons.svg#inbox"></use></svg></div><strong id="gmail-inbox">—</strong><span>Recibidos</span></article>
+    <article class="count-tile"><div class="tile-icon cyan"><svg class="icon" aria-hidden="true"><use href="/icons.svg#unread"></use></svg></div><strong id="gmail-inbox-unread">—</strong><span>Sin leer en Recibidos</span></article>
+  </div>
+  <div class="home-panels">
+    <section class="home-section"><h2>Tu atención</h2><div class="attention-list" aria-label="Tu atención">
+      <button type="button" class="attention-row" data-view="review" data-review-filter="urgent"><span class="tile-icon red"><svg class="icon" aria-hidden="true"><use href="/icons.svg#urgent"></use></svg></span><strong>Urgentes</strong><span id="home-urgent" class="attention-number">—</span><svg class="icon" aria-hidden="true"><use href="/icons.svg#chevron"></use></svg></button>
+      <button type="button" class="attention-row" data-view="review" data-review-filter="important"><span class="tile-icon amber"><svg class="icon" aria-hidden="true"><use href="/icons.svg#star"></use></svg></span><strong>Importantes</strong><span id="home-important" class="attention-number">—</span><svg class="icon" aria-hidden="true"><use href="/icons.svg#chevron"></use></svg></button>
+      <button type="button" class="attention-row" data-view="review" data-review-filter="pending"><span class="tile-icon blue"><svg class="icon" aria-hidden="true"><use href="/icons.svg#decision"></use></svg></span><strong>Pendientes de decisión</strong><span id="home-pending" class="attention-number">—</span><svg class="icon" aria-hidden="true"><use href="/icons.svg#chevron"></use></svg></button>
+      <button type="button" class="attention-row" data-view="review" data-review-filter="reminders"><span class="tile-icon violet"><svg class="icon" aria-hidden="true"><use href="/icons.svg#bell"></use></svg></span><strong>Recordatorios</strong><span id="home-reminders" class="attention-number">—</span><svg class="icon" aria-hidden="true"><use href="/icons.svg#chevron"></use></svg></button>
+    </div></section>
+    <section class="home-section"><h2>Gestionar correo</h2><div class="manage-grid">
+      <button type="button" class="manage-tile" data-view="mailbox"><span class="tile-icon blue"><svg class="icon" aria-hidden="true"><use href="/icons.svg#mail"></use></svg></span><strong>Revisar correo</strong><svg class="icon" aria-hidden="true"><use href="/icons.svg#chevron"></use></svg></button>
+      <button type="button" class="manage-tile" data-view="history" data-target="sender-history-date"><span class="tile-icon slate"><svg class="icon" aria-hidden="true"><use href="/icons.svg#trash"></use></svg></span><strong>Eliminados hoy</strong><svg class="icon" aria-hidden="true"><use href="/icons.svg#chevron"></use></svg></button>
+      <button type="button" class="manage-tile" data-view="rules" data-target="sender-address"><span class="tile-icon cyan"><svg class="icon" aria-hidden="true"><use href="/icons.svg#senders"></use></svg></span><strong>Nuevos remitentes</strong><svg class="icon" aria-hidden="true"><use href="/icons.svg#chevron"></use></svg></button>
+      <button type="button" class="manage-tile" data-view="rules" data-target="instruction"><span class="tile-icon violet"><svg class="icon" aria-hidden="true"><use href="/icons.svg#edit"></use></svg></span><strong>Añadir instrucciones</strong><svg class="icon" aria-hidden="true"><use href="/icons.svg#chevron"></use></svg></button>
+    </div></section>
+  </div>
+  <footer class="home-footer"><p id="gmail-counts-status" role="status">Buscando la última sincronización…</p><span class="simulation"><i></i> Simulación</span></footer>
+</section>
+<section id="mailbox" class="view" hidden>
+  <header class="page-header"><div class="mailbox-page-title"><h1>Correo</h1><button type="button" class="btn neutral" data-gmail-refresh hidden>Actualizar</button></div><p class="quiet" id="mailbox-freshness">Consultando el índice de Gmail…</p><p class="quiet note" id="mailbox-sync-coverage" role="status"></p></header>
+  <form id="mailbox-filters" class="mailbox-search">
+    <label class="search-field"><svg class="icon" aria-hidden="true"><use href="/icons.svg#search"></use></svg><input name="query" type="search" maxlength="140" aria-label="Buscar en el correo" placeholder="Remitente o asunto"></label>
+    <button type="submit" class="icon-button search-submit" aria-label="Buscar"><svg class="icon" aria-hidden="true"><use href="/icons.svg#chevron"></use></svg></button>
+    <button id="mailbox-open-filters" type="button" class="icon-button" aria-label="Filtros avanzados"><svg class="icon" aria-hidden="true"><use href="/icons.svg#filter"></use></svg></button>
+  </form>
+  <div class="list-bar"><p class="quiet" id="mailbox-status" role="status"></p><button id="mailbox-open-selection" type="button" class="text-button">Seleccionar</button></div>
+  <div id="mailbox-rows"></div>
+  <div class="pagination"><button id="mailbox-prev" type="button" class="btn neutral" disabled>Anterior</button><button id="mailbox-next" type="button" class="btn neutral" disabled>Siguiente</button></div>
+  <div id="mailbox-selection-bar" class="selection-bar" hidden>
+    <div class="selection-heading"><p id="mailbox-selection" role="status"></p><button id="mailbox-clear" type="button" class="icon-button" aria-label="Cancelar selección"><svg class="icon" aria-hidden="true"><use href="/icons.svg#close"></use></svg></button></div>
+    <div class="selection-actions"><button data-mailbox-bulk="trash" type="button" class="btn danger"><svg class="icon" aria-hidden="true"><use href="/icons.svg#trash"></use></svg>Eliminar</button>
+    <button data-mailbox-bulk="keep" type="button" class="btn neutral"><svg class="icon" aria-hidden="true"><use href="/icons.svg#check"></use></svg>Conservar</button>
+    <button data-mailbox-bulk="priority" type="button" class="btn neutral"><svg class="icon" aria-hidden="true"><use href="/icons.svg#star"></use></svg><span class="narrow-priority">Prioridad</span><span class="wide-priority">Corregir prioridad</span></button></div>
+  </div>
+</section>
+<dialog class="sheet" id="mailbox-filter-sheet" aria-labelledby="mailbox-filter-title">
+  <div class="sheet-handle"></div><div class="sheet-heading"><h2 id="mailbox-filter-title">Filtros</h2><button class="icon-button" data-mailbox-close type="button" aria-label="Cerrar filtros"><svg class="icon" aria-hidden="true"><use href="/icons.svg#close"></use></svg></button></div>
+  <div class="mailbox-filter-grid">
+    <label>Remitente<input form="mailbox-filters" name="sender" type="search" maxlength="140"></label><label>Asunto<input form="mailbox-filters" name="subject" type="search" maxlength="140"></label>
+    <label>Desde<input form="mailbox-filters" name="from" type="date"></label><label>Hasta<input form="mailbox-filters" name="to" type="date"></label>
+    <label>Lectura<select form="mailbox-filters" name="reading"><option value="">Todos</option><option value="unread">Sin leer</option><option value="read">Leídos</option></select></label>
+    <label>Etiqueta o categoría<select form="mailbox-filters" id="mailbox-label" name="label"><option value="">Todas</option></select></label>
+    <label>Orden<select form="mailbox-filters" name="order"><option value="">Más recientes</option><option value="older">Más antiguos</option></select></label>
+    <label class="check-option"><input form="mailbox-filters" name="important" value="yes" type="checkbox"> Importantes o urgentes</label>
+    <label class="check-option"><input form="mailbox-filters" name="attached" value="yes" type="checkbox"> Con adjuntos</label>
+  </div>
+  <div class="sheet-footer"><button id="mailbox-reset-filters" type="button" class="btn neutral">Restablecer</button><button id="mailbox-apply-filters" type="button" class="btn primary">Aplicar filtros</button></div>
+</dialog>
+<dialog class="sheet" id="mailbox-select-sheet" aria-labelledby="mailbox-select-title">
+  <div class="sheet-handle"></div><div class="sheet-heading"><h2 id="mailbox-select-title">Seleccionar correos</h2><button class="icon-button" data-mailbox-close type="button" aria-label="Cerrar selección"><svg class="icon" aria-hidden="true"><use href="/icons.svg#close"></use></svg></button></div>
+  <div class="sheet-options"><button id="mailbox-visible" type="button" class="btn neutral" disabled>Seleccionar visibles</button>
+  <button id="mailbox-all" type="button" class="btn neutral" disabled>Seleccionar toda la búsqueda</button></div>
+  <label>Agrupar por remitente<select id="mailbox-group"></select></label>
+  <button id="mailbox-select-group" type="button" class="btn neutral" disabled>Seleccionar grupo completo</button>
+</dialog>
+<dialog class="message-sheet" id="mailbox-message" aria-label="Ficha privada del correo">
+  <div class="sheet-handle"></div><div class="sheet-heading"><span class="quiet">Mensaje</span><button class="icon-button" data-mailbox-close type="button" aria-label="Cerrar ficha"><svg class="icon" aria-hidden="true"><use href="/icons.svg#close"></use></svg></button></div>
+  <div id="mailbox-message-content"></div>
+</dialog>
+<dialog class="sheet" id="mailbox-action" aria-labelledby="mailbox-action-title">
+  <div class="sheet-handle"></div><div class="sheet-heading"><h2 id="mailbox-action-title"></h2><button class="icon-button" data-mailbox-close type="button" aria-label="Cerrar acción"><svg class="icon" aria-hidden="true"><use href="/icons.svg#close"></use></svg></button></div>
+  <p class="action-mode simulation"><i></i> Simulación</p>
+  <fieldset class="scope-options" id="mailbox-operation-scope"><legend class="sr-only">Alcance de la acción</legend></fieldset>
+<label id="mailbox-op-priority-label">Prioridad <select id="mailbox-op-priority"><option>Normal</option><option>Importante</option><option>Urgente</option></select></label>
+  <label id="mailbox-op-attention-label">Atención <select id="mailbox-op-attention"><option>Atendido</option><option>Aplazado</option><option>Pendiente</option></select></label>
+  <label id="mailbox-op-snooze-label" hidden>Volver a mostrar en<select id="mailbox-op-snooze"><option value="15">15 minutos</option><option value="30">30 minutos</option><option value="60">1 hora</option><option value="240">4 horas</option><option value="1440">1 día</option></select></label>
+  <div id="mailbox-extra-conditions">
+    <label>Limitar a asuntos que incluyan <input id="mailbox-op-keyword" type="text" maxlength="80"></label>
+    <label>Nota de la regla <input id="mailbox-op-note" type="text" maxlength="320"></label>
+  </div>
+  <div class="sheet-footer"><button type="button" class="btn neutral" data-mailbox-close>Cancelar</button><button id="mailbox-preview" type="button" class="btn primary">Continuar</button></div>
+  <p id="mailbox-action-status" class="quiet note" role="status"></p>
+  <div id="mailbox-plan-result"></div>
+  <div id="mailbox-confirmation" hidden>
+    <label id="mailbox-agreement-label"><input type="checkbox" id="mailbox-confirm-agree"> Confirmo este alcance y la acción en simulación.</label>
+    <label id="mailbox-confirm-protected-label" hidden><input type="checkbox" id="mailbox-confirm-protected"> Acepto individualmente los casos señalados como protegidos o sin revisar.</label>
+    <button class="btn primary" type="button" id="mailbox-confirm">Confirmar y registrar</button>
+  </div>
+</dialog>
+<section id="review" class="view" hidden>
+  <header class="page-header"><h1>Revisión</h1><p class="quiet">Prioridades, pendientes y recordatorios.</p></header>
+  <label for="triage-filter">Mostrar</label>
+  <select id="triage-filter"><option value="pending">Pendientes de decisión</option><option value="priority">Urgentes e importantes</option><option value="urgent">Urgentes</option><option value="important">Importantes</option><option value="reminders">Recordatorios</option><option value="all">Toda la muestra</option></select>
+  <button class="btn primary" id="triage-save" type="button" disabled>Guardar lote en simulación</button>
+  <p class="quiet note" id="triage-status" role="status">Consultando muestra…</p>
+  <div id="triage-list" class="stack"></div>
+  <details class="card"><summary>Revisiones anteriores</summary>
+  <p id="work-review-status" class="quiet" role="status">Consultando la última revisión…</p>
+  <div id="work-review-list" class="stack"></div></details>
+  <details class="card"><summary>Ejemplos de simulación</summary>
+  <article class="card"><p class="kicker warm">Urgente · plazo explícito</p><h3>Completar un trámite antes del viernes</h3><p>El remitente de ejemplo solicita entregar documentación. Se conservaría y se propondría un recordatorio.</p></article>
+  <div class="section-top"><h2>Decisiones individuales</h2><span class="badge">Simulación</span></div>
+  <div id="samples" class="stack"></div>
+  <div class="section-top"><h2>Nuevos grupos de publicidad</h2></div>
+  <article class="card"><h3>Boletines de Tienda Ejemplo</h3><p>Grupo ficticio. Podría mezclar publicidad con justificantes de compra. La detección real está pendiente.</p><button class="text-button left" data-view="rules">Revisar reglas</button></article></details>
+</section>
+<section id="history" class="view" hidden>
+  <header class="page-header"><h1>Historial</h1><p class="quiet">Decisiones y traslados registrados por fecha.</p></header>
+  <button class="text-button left" id="refresh" type="button">Actualizar desde Sites</button>
+  <div class="section-top"><h2>Decisiones guardadas</h2><label class="date-label">Fecha <input type="date" id="filter"></label></div>
+  <div id="mailbox-activity" class="stack"></div><details class="card"><summary>Ejemplos guardados de la primera prueba</summary><div id="entries" class="stack"></div></details>
+  <div class="section-top"><h2>Traslados automáticos por remitente</h2>
+  <label class="date-label">Fecha <input type="date" id="sender-history-date"></label></div>
+  <p id="sender-history-status" class="quiet" role="status">Consultando historial por remitente…</p>
+  <div id="sender-history-list" class="stack"></div>
+</section>
+<section id="rules" class="view" hidden><header class="page-header"><h1>Reglas e instrucciones</h1><p class="quiet">Gestiona remitentes, preferencias y borradores.</p></header>
+  <div class="section-top"><h2>Preferencias confirmadas en simulación</h2></div>
+  <p id="mailbox-rules-status" role="status"></p>
+  <div id="mailbox-rules" class="stack"></div>
+
+  <details id="triage-rules"><summary>Autorizaciones históricas importadas</summary>
+  <p id="triage-rule-version"></p><div id="triage-rule-list" class="stack"></div>
+  <details><summary>Instrucciones originales íntegras</summary><pre id="triage-rule-original"></pre></details></details>
+  <div class="section-top"><h2>Remitentes de limpieza</h2><span class="badge">En revisión</span></div>
+  <form class="card sender-form" id="sender-form">
+    <label for="sender-address">Dirección del remitente</label>
+    <input id="sender-address" type="email" placeholder="boletin@empresa.es" autocomplete="off" maxlength="254" required>
+    <label for="sender-content">Contenido que se podría trasladar a Papelera</label>
+    <textarea id="sender-content" placeholder="Por ejemplo, boletines de ofertas caducadas" maxlength="400" rows="2" required></textarea>
+    <label for="sender-exceptions">Contenido que debe conservarse</label>
+    <textarea id="sender-exceptions" placeholder="Por ejemplo, facturas y cupones vigentes" maxlength="400" rows="2"></textarea>
+    <button class="btn primary" type="submit" disabled>Guardar remitente</button>
+    <p id="sender-status" role="status">Cargando remitentes…</p>
+  </form>
+  <div id="sender-list" class="stack"></div>
+  <div class="section-top"><h2>Instrucciones en lenguaje natural</h2></div>
+  <form class="card" id="rule-form"><label for="instruction">Nueva instrucción</label>
+  <textarea id="instruction" required maxlength="700" rows="4" placeholder="Ejemplo: conservar toda renovación de un seguro contratado."></textarea>
+  <button class="btn primary" type="submit">Guardar borrador</button></form>
+  <div class="section-top"><h2>Borradores guardados</h2><span class="badge">Sin activar</span></div><div id="drafts" class="stack"></div>
+  <div class="section-top"><h2>Protecciones de la prueba</h2></div>
+  <article class="card"><p>Los correos dudosos requieren una decisión individual. Las autorizaciones generales requieren confirmación separada. Los mensajes personales, las facturas, los avisos de seguridad y los beneficios de vigencia incierta se protegen.</p></article>
+</section>
+<section id="status" class="view" hidden>
+  <header class="page-header"><h1>Ajustes</h1><p class="quiet">Preferencias y conexiones del asistente.</p></header>
+  <div class="stack status"><button type="button" class="settings-link" data-view="rules">Reglas e instrucciones<svg class="icon" aria-hidden="true"><use href="/icons.svg#chevron"></use></svg></button>
+  <article class="card" id="gmail-direct-panel">
+    <h2>Conexión con Gmail</h2><p id="gmail-direct-status" role="status">Comprobando conexión…</p>
+    <form id="gmail-direct-setup" hidden>
+      <label>Cuenta de Gmail<input name="account" type="email" required maxlength="254" autocomplete="off"></label>
+      <label>ID de cliente de Google<input name="clientId" required maxlength="320" autocomplete="off" spellcheck="false"></label>
+      <label>Secreto de cliente<input name="secret" type="password" required maxlength="500" autocomplete="off"></label>
+      <p class="quiet note">Introduce los datos en este panel privado. El secreto se guarda cifrado.</p>
+      <button class="btn primary" type="submit">Guardar datos de conexión</button>
+    </form>
+    <button class="btn neutral" id="gmail-direct-edit" type="button" hidden>Editar datos de conexión</button>
+    <form id="gmail-direct-consent" hidden>
+      <label class="check-option"><input type="checkbox" required> Confirmo que quiero autorizar solo lectura de los mensajes, etiquetas y adjuntos de mi Gmail.</label>
+      <button class="btn primary" id="gmail-direct-connect" type="submit">Continuar a Google</button>
+    </form>
+    <div id="gmail-direct-controls" class="row" hidden><button class="btn primary" type="button" data-gmail-refresh>Actualizar correo</button><button type="button" class="btn neutral" id="gmail-direct-disconnect">Desconectar Gmail</button></div>
+    <p id="gmail-direct-sync-status" class="quiet" role="status"></p>
+    <details><summary>Configuración de Google</summary><p class="quiet">Registra esta dirección de retorno en tu cliente OAuth de tipo aplicación web.</p><code id="gmail-direct-uri"></code></details>
+  </article>
+  <article class="card notification-settings"><h2>Notificaciones</h2>
+  <p id="site-push-status" role="status">Comprobando disponibilidad…</p>
+  <button id="site-push-toggle" type="button" class="btn primary" disabled>Activar notificaciones</button>
+  <button id="site-push-test" type="button" class="btn neutral" disabled>Enviar notificación de prueba</button>
+  <form id="notification-preferences">
+    <label class="toggle-row">Avisos urgentes<input type="checkbox" role="switch" name="urgent"></label>
+    <p class="option-hint">Correos que requieren atención inmediata.</p>
+    <label class="toggle-row">Avisos importantes<input type="checkbox" role="switch" name="important"></label>
+    <p class="option-hint">Comunicaciones relevantes que necesitan atención.</p>
+    <label class="toggle-row">Recordatorios<input type="checkbox" role="switch" name="reminder"></label>
+    <p class="option-hint">Plazos y gestiones pendientes.</p>
+    <label class="toggle-row">Resumen diario<input type="checkbox" role="switch" name="daily"></label>
+    <p class="option-hint">Un aviso con la actividad del día, Papelera, asuntos importantes y decisiones pendientes.</p>
+    <div class="settings-fields" id="daily-options" hidden><label>Hora de recepción<input type="time" name="dailyAt" required></label></div>
+    <label class="toggle-row">Horas de descanso<input type="checkbox" role="switch" name="quiet"></label>
+    <p class="option-hint">Pausa los avisos no urgentes. El asistente puede seguir revisando el correo.</p>
+    <div id="quiet-options" hidden>
+      <div class="settings-fields"><label>Desde<input type="time" name="quietStart" required></label><label>Hasta<input type="time" name="quietEnd" required></label></div>
+      <label class="toggle-row">Permitir urgentes durante el descanso<input type="checkbox" role="switch" name="quietUrgent"></label>
+    </div>
+    <div class="settings-fields notification-extra">
+      <label>Repetir urgentes<select name="repeat"><option value="0">Nunca</option><option value="15">15 min</option><option value="30">30 min</option><option value="60">1 h</option><option value="120">2 h</option></select><small>Repite una vez si la urgencia sigue pendiente.</small></label>
+      <label>Contenido en el aviso<select name="privacy"><option value="generic">Solo nivel de importancia</option><option value="sender_subject">Remitente y asunto</option><option value="summary">Resumen breve del correo</option><option value="minimal" hidden>Aviso genérico guardado</option></select><small>Puede verse en la pantalla bloqueada según tus ajustes de iOS.</small></label>
+    </div>
+    <p class="quiet note">El botón de prueba ya envía avisos. Los avisos automáticos, el resumen y las repeticiones requieren un ejecutor activo. Horario de Madrid.</p>
+    <button type="submit" class="btn primary">Guardar preferencias</button><p id="notification-pref-status" class="quiet" role="status"></p>
+  </form>
+  <details><summary>Visibilidad en el iPhone</summary><p>En Ajustes de iOS → Notificaciones → Asistente Gmail, activa Pantalla bloqueada, Tiras o Sonidos si aparecen. iOS gestiona la presentación, la vibración, el silencio y Concentración. Web Push no puede elegir un sonido o vibración personalizados.</p></details>
+  </article>
+  <details class="card"><summary>Estado técnico</summary>
+  <p id="gmail-query-status" class="quiet" role="status" hidden></p>
+  <a id="gmail-query" class="btn neutral" href="/gmail/authorize" hidden>Consultar Gmail</a>
+  <p id="gmail-priority-status" class="quiet" role="status" hidden></p><div id="gmail-priority-list" class="stack" hidden></div>
+  <article class="card"><h3>Sin leer en toda la cuenta</h3><p id="gmail-unread">—</p></article>
+  <article class="card"><h3>Sitio privado</h3><p>Panel de simulación con acceso mediante ChatGPT.</p></article>
+  <article class="card"><h3>Guardado en Sites</h3><p id="storage-status" role="status">Comprobando conexión con la base alojada…</p>
+  <button class="text-button left" id="refresh-status" type="button">Comprobar conexión</button><br>
+  <button class="btn neutral" id="import-legacy" type="button" hidden>Importar datos locales de la primera prueba</button></article>
+  <article class="card"><h3>Conexión con Gmail</h3><p id="gmail-connection-status">Comprobando si se puede consultar Gmail directamente…</p></article>
+  </details></div>
+</section>
+<p id="feedback" role="status" aria-live="polite" hidden></p>
+</div></main></body></html>
